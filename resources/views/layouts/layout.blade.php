@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -14,7 +15,7 @@
 
     <!-- vite with quill editor CSS -->
     @vite('resources/js/app.js')
-    
+
     <style>
         /*custom style for the app */
         body {
@@ -61,7 +62,9 @@
             margin-bottom: 40px;
         }
 
-        h1, h2, h3 {
+        h1,
+        h2,
+        h3 {
             color: #784457;
             font-family: 'Playfair Display', serif;
         }
@@ -149,22 +152,22 @@
 
                     <li class="nav-item">
                         <a class="nav-link {{ request()->is('users') ? 'active' : '' }}"
-                           href="/users">Users</a>
+                            href="/users">Users</a>
                     </li>
 
                     <li class="nav-item">
                         <a class="nav-link {{ request()->is('blogs') ? 'active' : '' }}"
-                           href="/blogs">Blogs</a>
+                            href="/blogs">Blogs</a>
                     </li>
 
                     <li class="nav-item">
                         <a class="nav-link {{ request()->is('blogs/create') ? 'active' : '' }}"
-                           href="/blogs/create">Write a Blog</a>
+                            href="/blogs/create">Write a Blog</a>
                     </li>
 
                     <li class="nav-item">
                         <a class="nav-link {{ request()->is('trash') ? 'active' : '' }}"
-                           href="{{ route('trash.index') }}">Trash</a>
+                            href="{{ route('trash.index') }}">Trash</a>
                     </li>
 
                 </ul>
@@ -177,9 +180,9 @@
     <div class="container main-container">
 
         @if(session('success'))
-            <div class="alert alert-success">
-                {{ session('success') }}
-            </div>
+        <div class="alert alert-success">
+            {{ session('success') }}
+        </div>
         @endif
 
         @yield('content')
@@ -190,4 +193,5 @@
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 
 </body>
+
 </html>

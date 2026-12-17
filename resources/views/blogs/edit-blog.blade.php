@@ -25,16 +25,16 @@
                     <select name="user_id" class="form-select">
 
                         @foreach($users as $user)
-                            <option value="{{ $user->id }}"
-                                {{ old('user_id', $blog->user_id) == $user->id ? 'selected' : '' }}>
-                                {{ $user->name }}
-                            </option>
+                        <option value="{{ $user->id }}"
+                            {{ old('user_id', $blog->user_id) == $user->id ? 'selected' : '' }}>
+                            {{ $user->name }}
+                        </option>
                         @endforeach
 
                     </select>
 
                     @error('user_id')
-                        <small class="text-danger">{{ $message }}</small>
+                    <small class="text-danger">{{ $message }}</small>
                     @enderror
                 </div>
 
@@ -46,11 +46,10 @@
                         type="text"
                         name="title"
                         class="form-control"
-                        value="{{ old('title', $blog->title) }}"
-                    >
+                        value="{{ old('title', $blog->title) }}">
 
                     @error('title')
-                        <small class="text-danger">{{ $message }}</small>
+                    <small class="text-danger">{{ $message }}</small>
                     @enderror
                 </div>
 
@@ -61,11 +60,10 @@
                     <textarea
                         name="description"
                         class="form-control"
-                        rows="2"
-                    >{{ old('description', $blog->description) }}</textarea>
+                        rows="2">{{ old('description', $blog->description) }}</textarea>
 
                     @error('description')
-                        <small class="text-danger">{{ $message }}</small>
+                    <small class="text-danger">{{ $message }}</small>
                     @enderror
                 </div>
 
@@ -78,16 +76,16 @@
                         <option value="">Select a category</option>
 
                         @foreach($categories as $category)
-                            <option value="{{ $category->id }}"
-                                {{ old('category_id', $blog->category_id) == $category->id ? 'selected' : '' }}>
-                                {{ $category->name }}
-                            </option>
+                        <option value="{{ $category->id }}"
+                            {{ old('category_id', $blog->category_id) == $category->id ? 'selected' : '' }}>
+                            {{ $category->name }}
+                        </option>
                         @endforeach
 
                     </select>
 
                     @error('category_id')
-                        <small class="text-danger">{{ $message }}</small>
+                    <small class="text-danger">{{ $message }}</small>
                     @enderror
                 </div>
 
@@ -103,36 +101,34 @@
 
                         @foreach($tags as $tag)
 
-                            <div class="form-check">
+                        <div class="form-check">
 
-                                <input
-                                    type="checkbox"
-                                    name="tags[]"
-                                    value="{{ $tag->id }}"
-                                    class="form-check-input"
-                                    id="tag{{ $tag->id }}"
-                                    {{ in_array($tag->id, old('tags', $selectedTags)) ? 'checked' : '' }}
-                                >
+                            <input
+                                type="checkbox"
+                                name="tags[]"
+                                value="{{ $tag->id }}"
+                                class="form-check-input"
+                                id="tag{{ $tag->id }}"
+                                {{ in_array($tag->id, old('tags', $selectedTags)) ? 'checked' : '' }}>
 
-                                <label
-                                    class="form-check-label"
-                                    for="tag{{ $tag->id }}"
-                                >
-                                    {{ $tag->name }}
-                                </label>
+                            <label
+                                class="form-check-label"
+                                for="tag{{ $tag->id }}">
+                                {{ $tag->name }}
+                            </label>
 
-                            </div>
+                        </div>
 
                         @endforeach
 
                     </div>
 
                     @error('tags')
-                        <small class="text-danger d-block">{{ $message }}</small>
+                    <small class="text-danger d-block">{{ $message }}</small>
                     @enderror
 
                     @error('tags.*')
-                        <small class="text-danger d-block">{{ $message }}</small>
+                    <small class="text-danger d-block">{{ $message }}</small>
                     @enderror
                 </div>
 
@@ -143,11 +139,10 @@
                     <textarea
                         name="body"
                         class="form-control"
-                        rows="8"
-                    >{{ old('body', $blog->body) }}</textarea>
+                        rows="8">{{ old('body', $blog->body) }}</textarea>
 
                     @error('body')
-                        <small class="text-danger">{{ $message }}</small>
+                    <small class="text-danger">{{ $message }}</small>
                     @enderror
                 </div>
 
@@ -157,7 +152,7 @@
                 </button>
 
                 <a href="{{ route('blogs.index') }}"
-                   class="btn btn-outline-secondary ms-2">
+                    class="btn btn-outline-secondary ms-2">
                     Cancel
                 </a>
 

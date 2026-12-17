@@ -48,15 +48,15 @@
 
                 @forelse($blog->tags as $tag)
 
-                    <a href="{{ route('blogs.index', ['tag' => $tag->id]) }}"
-                        class="badge rounded-pill px-3 py-2 me-1 text-decoration-none"
-                        style="background-color: #F8E8ED; color: #873B57;">
-                        {{ $tag->name }}
-                    </a>
+                <a href="{{ route('blogs.index', ['tag' => $tag->id]) }}"
+                    class="badge rounded-pill px-3 py-2 me-1 text-decoration-none"
+                    style="background-color: #F8E8ED; color: #873B57;">
+                    {{ $tag->name }}
+                </a>
 
                 @empty
 
-                    <span class="text-muted small">No tags</span>
+                <span class="text-muted small">No tags</span>
 
                 @endforelse
 
@@ -105,19 +105,19 @@
 
                         @foreach($users as $user)
 
-                            <option value="{{ $user->id }}"
-                                {{ old('user_id') == $user->id ? 'selected' : '' }}>
-                                {{ $user->name }}
-                            </option>
+                        <option value="{{ $user->id }}"
+                            {{ old('user_id') == $user->id ? 'selected' : '' }}>
+                            {{ $user->name }}
+                        </option>
 
                         @endforeach
 
                     </select>
 
                     @error('user_id')
-                        <div class="text-danger small mt-1">
-                            {{ $message }}
-                        </div>
+                    <div class="text-danger small mt-1">
+                        {{ $message }}
+                    </div>
                     @enderror
 
                 </div>
@@ -138,9 +138,9 @@
                         required>{{ old('body') }}</textarea>
 
                     @error('body')
-                        <div class="text-danger small mt-1">
-                            {{ $message }}
-                        </div>
+                    <div class="text-danger small mt-1">
+                        {{ $message }}
+                    </div>
                     @enderror
 
                     <small class="text-muted">
@@ -163,51 +163,51 @@
             {{-- display the existing comments --}}
             @forelse($blog->comments as $comment)
 
-                <div class="border-bottom py-3">
+            <div class="border-bottom py-3">
 
-                    {{-- Comment Details and Delete Button --}}
-                    <div class="d-flex justify-content-between align-items-start">
+                {{-- Comment Details and Delete Button --}}
+                <div class="d-flex justify-content-between align-items-start">
 
-                        <div>
+                    <div>
 
-                            <strong style="color: #784457;">
-                                {{ $comment->user->name ?? 'Unknown User' }}
-                            </strong>
+                        <strong style="color: #784457;">
+                            {{ $comment->user->name ?? 'Unknown User' }}
+                        </strong>
 
-                            <p class="text-muted small mb-2">
-                                {{ $comment->created_at
+                        <p class="text-muted small mb-2">
+                            {{ $comment->created_at
                                     ? $comment->created_at->diffForHumans()
                                     : '' }}
-                            </p>
-
-                        </div>
-
-                        {{-- delete the comment button --}}
-                        <button type="button"
-                            class="btn btn-sm btn-outline-danger"
-                            data-bs-toggle="modal"
-                            data-bs-target="#deleteConfirmationModal"
-                            data-delete-url="{{ route('comments.destroy', $comment->id) }}"
-                            data-delete-title="Delete Comment"
-                            data-delete-message="Are you sure you want to delete this comment? This action cannot be undone."
-                            data-delete-button="Delete">
-                            Delete
-                        </button>
+                        </p>
 
                     </div>
 
-                    {{-- comment text --}}
-                    <p class="mb-0">
-                        {{ $comment->body }}
-                    </p>
+                    {{-- delete the comment button --}}
+                    <button type="button"
+                        class="btn btn-sm btn-outline-danger"
+                        data-bs-toggle="modal"
+                        data-bs-target="#deleteConfirmationModal"
+                        data-delete-url="{{ route('comments.destroy', $comment->id) }}"
+                        data-delete-title="Delete Comment"
+                        data-delete-message="Are you sure you want to delete this comment? This action cannot be undone."
+                        data-delete-button="Delete">
+                        Delete
+                    </button>
 
                 </div>
 
+                {{-- comment text --}}
+                <p class="mb-0">
+                    {{ $comment->body }}
+                </p>
+
+            </div>
+
             @empty
 
-                <p class="text-muted">
-                    No comments yet. Be the first to share your thoughts!
-                </p>
+            <p class="text-muted">
+                No comments yet. Be the first to share your thoughts!
+            </p>
 
             @endforelse
 

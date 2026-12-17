@@ -12,9 +12,9 @@
 
     {{-- success message --}}
     @if(session('success'))
-        <div class="alert alert-success">
-            {{ session('success') }}
-        </div>
+    <div class="alert alert-success">
+        {{ session('success') }}
+    </div>
     @endif
 
     {{-- blog form --}}
@@ -33,15 +33,15 @@
                         <option value="">Select an author</option>
 
                         @foreach($users as $user)
-                            <option value="{{ $user->id }}"
-                                {{ old('user_id') == $user->id ? 'selected' : '' }}>
-                                {{ $user->name }}
-                            </option>
+                        <option value="{{ $user->id }}"
+                            {{ old('user_id') == $user->id ? 'selected' : '' }}>
+                            {{ $user->name }}
+                        </option>
                         @endforeach
                     </select>
 
                     @error('user_id')
-                        <small class="text-danger">{{ $message }}</small>
+                    <small class="text-danger">{{ $message }}</small>
                     @enderror
                 </div>
 
@@ -54,11 +54,10 @@
                         name="title"
                         class="form-control"
                         placeholder="Give us a headline worth talking about..."
-                        value="{{ old('title') }}"
-                    >
+                        value="{{ old('title') }}">
 
                     @error('title')
-                        <small class="text-danger">{{ $message }}</small>
+                    <small class="text-danger">{{ $message }}</small>
                     @enderror
                 </div>
 
@@ -70,11 +69,10 @@
                         name="description"
                         class="form-control"
                         rows="2"
-                        placeholder="A little preview of what's to come..."
-                    >{{ old('description') }}</textarea>
+                        placeholder="A little preview of what's to come...">{{ old('description') }}</textarea>
 
                     @error('description')
-                        <small class="text-danger">{{ $message }}</small>
+                    <small class="text-danger">{{ $message }}</small>
                     @enderror
                 </div>
 
@@ -86,15 +84,15 @@
                         <option value="">Select a category</option>
 
                         @foreach($categories as $category)
-                            <option value="{{ $category->id }}"
-                                {{ old('category_id') == $category->id ? 'selected' : '' }}>
-                                {{ $category->name }}
-                            </option>
+                        <option value="{{ $category->id }}"
+                            {{ old('category_id') == $category->id ? 'selected' : '' }}>
+                            {{ $category->name }}
+                        </option>
                         @endforeach
                     </select>
 
                     @error('category_id')
-                        <small class="text-danger">{{ $message }}</small>
+                    <small class="text-danger">{{ $message }}</small>
                     @enderror
                 </div>
 
@@ -109,35 +107,33 @@
                     <div class="d-flex flex-wrap gap-3">
 
                         @foreach($tags as $tag)
-                            <div class="form-check">
+                        <div class="form-check">
 
-                                <input
-                                    type="checkbox"
-                                    name="tags[]"
-                                    value="{{ $tag->id }}"
-                                    class="form-check-input"
-                                    id="tag{{ $tag->id }}"
-                                    {{ in_array($tag->id, old('tags', [])) ? 'checked' : '' }}
-                                >
+                            <input
+                                type="checkbox"
+                                name="tags[]"
+                                value="{{ $tag->id }}"
+                                class="form-check-input"
+                                id="tag{{ $tag->id }}"
+                                {{ in_array($tag->id, old('tags', [])) ? 'checked' : '' }}>
 
-                                <label
-                                    class="form-check-label"
-                                    for="tag{{ $tag->id }}"
-                                >
-                                    {{ $tag->name }}
-                                </label>
+                            <label
+                                class="form-check-label"
+                                for="tag{{ $tag->id }}">
+                                {{ $tag->name }}
+                            </label>
 
-                            </div>
+                        </div>
                         @endforeach
 
                     </div>
 
                     @error('tags')
-                        <small class="text-danger d-block">{{ $message }}</small>
+                    <small class="text-danger d-block">{{ $message }}</small>
                     @enderror
 
                     @error('tags.*')
-                        <small class="text-danger d-block">{{ $message }}</small>
+                    <small class="text-danger d-block">{{ $message }}</small>
                     @enderror
                 </div>
 
@@ -153,11 +149,10 @@
                         type="hidden"
                         name="body"
                         id="blogBody"
-                        value="{{ old('body') }}"
-                    >
+                        value="{{ old('body') }}">
 
                     @error('body')
-                        <small class="text-danger">{{ $message }}</small>
+                    <small class="text-danger">{{ $message }}</small>
                     @enderror
                 </div>
 
@@ -167,7 +162,7 @@
                 </button>
 
                 <a href="{{ route('blogs.index') }}"
-                   class="btn btn-outline-secondary ms-2">
+                    class="btn btn-outline-secondary ms-2">
                     Cancel
                 </a>
 
@@ -179,16 +174,22 @@
 </div>
 
 <script>
-    document.addEventListener('DOMContentLoaded', function () {
+    document.addEventListener('DOMContentLoaded', function() {
 
         const editor = new Quill('#blogEditor', {
             theme: 'snow',
             placeholder: "Don't leave out the details. Spill it all...",
             modules: {
                 toolbar: [
-                    [{ header: [1, 2, 3, false] }],
+                    [{
+                        header: [1, 2, 3, false]
+                    }],
                     ['bold', 'italic', 'underline'],
-                    [{ list: 'ordered' }, { list: 'bullet' }],
+                    [{
+                        list: 'ordered'
+                    }, {
+                        list: 'bullet'
+                    }],
                     ['link'],
                     ['clean']
                 ]
@@ -198,7 +199,7 @@
         const blogForm = document.getElementById('blogForm');
         const blogBody = document.getElementById('blogBody');
 
-        blogForm.addEventListener('submit', function () {
+        blogForm.addEventListener('submit', function() {
             blogBody.value = editor.root.innerHTML;
         });
 

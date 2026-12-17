@@ -9,7 +9,7 @@
 
         <div class="modal-content border-0 shadow">
 
-            {{-- Modal Header --}}
+            {{-- modal header --}}
             <div class="modal-header">
 
                 <h5 class="modal-title"
@@ -26,7 +26,7 @@
 
             </div>
 
-            {{-- Modal Message --}}
+            {{-- Message --}}
             <div class="modal-body"
                 id="deleteConfirmationMessage">
                 Are you sure you want to delete this item?

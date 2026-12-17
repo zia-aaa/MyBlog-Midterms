@@ -8,11 +8,11 @@
     <div class="mb-4">
 
         @if(isset($user))
-            <h2>Edit User</h2>
-            <p class="text-muted">Update user information</p>
+        <h2>Edit User</h2>
+        <p class="text-muted">Update user information</p>
         @else
-            <h2>Add User</h2>
-            <p class="text-muted">Register a new user</p>
+        <h2>Add User</h2>
+        <p class="text-muted">Register a new user</p>
         @endif
 
     </div>
@@ -23,98 +23,94 @@
         <div class="card-body p-4">
 
             @if(isset($user))
-                <form action="{{ route('users.update', $user->id) }}" method="POST">
-                    @method('PUT')
-            @else
+            <form action="{{ route('users.update', $user->id) }}" method="POST">
+                @method('PUT')
+                @else
                 <form action="{{ route('users.store') }}" method="POST">
-            @endif
+                    @endif
 
-                @csrf
+                    @csrf
 
-                {{-- Name --}}
-                <div class="mb-3">
+                    {{-- Name --}}
+                    <div class="mb-3">
 
-                    <label for="name" class="form-label">Name</label>
+                        <label for="name" class="form-label">Name</label>
 
-                    <input
-                        type="text"
-                        name="name"
-                        id="name"
-                        class="form-control @error('name') is-invalid @enderror"
-                        value="{{ old('name', $user->name ?? '') }}"
-                        placeholder="Enter name"
-                    >
+                        <input
+                            type="text"
+                            name="name"
+                            id="name"
+                            class="form-control @error('name') is-invalid @enderror"
+                            value="{{ old('name', $user->name ?? '') }}"
+                            placeholder="Enter name">
 
-                    @error('name')
+                        @error('name')
                         <div class="invalid-feedback">{{ $message }}</div>
-                    @enderror
+                        @enderror
 
-                </div>
+                    </div>
 
-                {{-- Email --}}
-                <div class="mb-3">
+                    {{-- Email --}}
+                    <div class="mb-3">
 
-                    <label for="email" class="form-label">Email</label>
+                        <label for="email" class="form-label">Email</label>
 
-                    <input
-                        type="email"
-                        name="email"
-                        id="email"
-                        class="form-control @error('email') is-invalid @enderror"
-                        value="{{ old('email', $user->email ?? '') }}"
-                        placeholder="Enter email"
-                    >
+                        <input
+                            type="email"
+                            name="email"
+                            id="email"
+                            class="form-control @error('email') is-invalid @enderror"
+                            value="{{ old('email', $user->email ?? '') }}"
+                            placeholder="Enter email">
 
-                    @error('email')
+                        @error('email')
                         <div class="invalid-feedback">{{ $message }}</div>
-                    @enderror
+                        @enderror
 
-                </div>
+                    </div>
 
-                {{-- Status --}}
-                <div class="mb-4">
+                    {{-- Status --}}
+                    <div class="mb-4">
 
-                    <label for="status_id" class="form-label">Status</label>
+                        <label for="status_id" class="form-label">Status</label>
 
-                    <select
-                        name="status_id"
-                        id="status_id"
-                        class="form-select @error('status_id') is-invalid @enderror"
-                    >
+                        <select
+                            name="status_id"
+                            id="status_id"
+                            class="form-select @error('status_id') is-invalid @enderror">
 
-                        <option value="">Select Status</option>
+                            <option value="">Select Status</option>
 
-                        @foreach($statuses as $status)
+                            @foreach($statuses as $status)
                             <option
                                 value="{{ $status->id }}"
-                                {{ old('status_id', $user->status_id ?? '') == $status->id ? 'selected' : '' }}
-                            >
+                                {{ old('status_id', $user->status_id ?? '') == $status->id ? 'selected' : '' }}>
                                 {{ $status->name }}
                             </option>
-                        @endforeach
+                            @endforeach
 
-                    </select>
+                        </select>
 
-                    @error('status_id')
+                        @error('status_id')
                         <div class="invalid-feedback">{{ $message }}</div>
-                    @enderror
+                        @enderror
 
-                </div>
+                    </div>
 
-                {{-- Buttons --}}
-                <div class="d-flex gap-2">
+                    {{-- Buttons --}}
+                    <div class="d-flex gap-2">
 
-                    <button type="submit" class="btn btn-pink">
-                        {{ isset($user) ? 'Save Changes' : 'Save User' }}
-                    </button>
+                        <button type="submit" class="btn btn-pink">
+                            {{ isset($user) ? 'Save Changes' : 'Save User' }}
+                        </button>
 
-                    <a href="{{ route('users.index') }}" class="btn btn-soft-pink">
-                        Cancel
-                    </a>
+                        <a href="{{ route('users.index') }}" class="btn btn-soft-pink">
+                            Cancel
+                        </a>
 
-                </div>
+                    </div>
 
-            </form>
+                </form>
 
         </div>
 

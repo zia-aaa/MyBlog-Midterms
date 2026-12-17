@@ -13,56 +13,89 @@ use HTMLPurifier_Config;
 
 class BlogPageController extends Controller
 {
-// this will clean the blog's content using HTML Purifier
-private function cleanBlogBody($body) {
-    $config = HTMLPurifier_Config::createDefault();
+    // this will clean the blog's content using HTML Purifier
+    private function cleanBlogBody($body)
+    {
+        $config = HTMLPurifier_Config::createDefault();
 
-    $settings = config('purifier.settings.default', []);
+        $settings = config('purifier.settings.default', []);
 
         foreach ($settings as $key => $value) {
             $config->set($key, $value);
         }
 
-    $cachePath = storage_path('app/purifier');
+        $cachePath = storage_path('app/purifier');
 
         if (!is_dir($cachePath)) {
             mkdir($cachePath, 0755, true);
         }
 
-    $config->set('Cache.SerializerPath', $cachePath);
+        $config->set('Cache.SerializerPath', $cachePath);
 
-    $purifier = new HTMLPurifier($config);
-    
-    return $purifier->purify($body);
-    
+        $purifier = new HTMLPurifier($config);
+
+        return $purifier->purify($body);
     }
 
     // para madisplay lahat ng blogs 
-public function showBlogs(Request $request) {
-        
-    $blogs = Blog::with(['user', 'category', 'tags'])
-        ->when($request->tag, function ($query, $tagId) {
-            $query->whereHas('tags', function ($tagQuery) use ($tagId) {
-                $tagQuery->where('tags.id', $tagId);
+    public function showBlogs(Request $request)
+    {
+        $blogs = Blog::with(['user', 'category', 'tags'])
+
+            // search blog titles
+            ->when($request->q, function ($query, $search) {
+                $query->where('title', 'LIKE', '%' . $search . '%');
+            })
+
+            // filter by author
+            ->when($request->author, function ($query, $authorId) {
+                $query->where('user_id', $authorId);
+            })
+
+            // filter by category
+            ->when($request->category, function ($query, $categoryId) {
+                if ($categoryId === 'none') {
+                    $query->whereNull('category_id');
+                } else {
+                    $query->where('category_id', $categoryId);
+                }
+            })
+
+            ->when($request->tag, function ($query, $tagId) {
+                $query->whereHas('tags', function ($tagQuery) use ($tagId) {
+                    $tagQuery->where('tags.id', $tagId);
                 });
             })
-            ->latest()
-            ->get();
 
-     $selectedTag = null;
+            ->latest()
+            ->paginate(9)
+            ->withQueryString();
+
+        $selectedTag = null;
 
         if ($request->tag) {
             $selectedTag = Tag::find($request->tag);
         }
 
-    return view('blogs.all-blogs', compact('blogs', 'selectedTag'));
+        $authors = User::whereHas('blogs')
+            ->orderBy('name')
+            ->get();
 
+        $categories = Category::orderBy('name')->get();
+
+        return view('blogs.all-blogs', compact(
+            'blogs',
+            'selectedTag',
+            'authors',
+            'categories'
+        ));
     }
 
     // for individual blogs w/ details & comments 
-public function showBlogDetails(Blog $blog) {
-        
-    $blog->load([
+    public function showBlogDetails(Blog $blog)
+    {
+
+        $blog->load([
             'user',
             'category',
             'tags',
@@ -77,7 +110,8 @@ public function showBlogDetails(Blog $blog) {
     }
 
     // pang save ng comment sa blog
-public function saveComment(Request $request, Blog $blog) {
+    public function saveComment(Request $request, Blog $blog)
+    {
         $request->validate([
             'user_id' => 'required|exists:users,id',
             'body' => 'required|string|max:1000'
@@ -92,11 +126,11 @@ public function saveComment(Request $request, Blog $blog) {
         return redirect()
             ->route('blogs.show', $blog->id)
             ->with('success', 'Comment posted successfully!');
-
     }
 
-// for deleting a comment
-public function deleteComment(Comment $comment) {
+    // for deleting a comment
+    public function deleteComment(Comment $comment)
+    {
         $blogId = $comment->blog_id;
 
         $comment->delete();
@@ -104,10 +138,9 @@ public function deleteComment(Comment $comment) {
         return redirect()
             ->route('blogs.show', $blogId)
             ->with('success', 'Comment deleted successfully!');
-
     }
 
-//to display the form para pang new blog
+    //to display the form para pang new blog
     public function showBlogForm()
     {
         $users = User::all();

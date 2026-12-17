@@ -12,7 +12,7 @@
         </p>
     </div>
 
-    {{-- Deleted Users --}}
+    {{-- for deleted users --}}
     <div class="mb-5">
 
         <h4 class="mb-3">Deleted Users</h4>
@@ -43,7 +43,7 @@
                             <td>
                                 <div class="d-flex gap-2">
 
-                                    {{-- Restore User --}}
+                                    {{-- for restore user --}}
                                     <form action="{{ route('trash.users.restore', $user->id) }}"
                                         method="POST">
                                         @csrf
@@ -55,7 +55,7 @@
                                         </button>
                                     </form>
 
-                                    {{-- Permanently Delete User --}}
+                                    {{-- for permanently deleting user --}}
                                     <button type="button"
                                         class="btn btn-sm btn-outline-danger"
                                         data-bs-toggle="modal"
@@ -90,7 +90,7 @@
 
     </div>
 
-    {{-- Deleted Blogs --}}
+    {{-- for deleted blogs --}}
     <div>
 
         <h4 class="mb-3">Deleted Blogs</h4>
@@ -121,7 +121,7 @@
                             <td>
                                 <div class="d-flex gap-2">
 
-                                    {{-- Restore Blog --}}
+                                    {{-- for restoring blog --}}
                                     <form action="{{ route('trash.blogs.restore', $blog->id) }}"
                                         method="POST">
                                         @csrf
@@ -133,7 +133,7 @@
                                         </button>
                                     </form>
 
-                                    {{-- Permanently Delete Blog --}}
+                                    {{-- for permanently deleting blog --}}
                                     <button type="button"
                                         class="btn btn-sm btn-outline-danger"
                                         data-bs-toggle="modal"
@@ -170,7 +170,7 @@
 
 </div>
 
-{{-- Reusable Delete Confirmation Modal --}}
+{{-- reusable delete confirmation modal --}}
 @include('partials.delete-confirmation')
 
 @endsection

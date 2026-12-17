@@ -94,21 +94,21 @@
 
                             @if($user->status)
 
-                                @if($user->status->name == 'Active')
+                            @if($user->status->name == 'Active')
 
-                                <span class="badge rounded-pill px-3 py-2"
-                                    style="background-color: #F8E8ED; color: #873B57; border: 1px solid #BD6685;">
-                                    Active
-                                </span>
+                            <span class="badge rounded-pill px-3 py-2"
+                                style="background-color: #F8E8ED; color: #873B57; border: 1px solid #BD6685;">
+                                Active
+                            </span>
 
-                                @else
+                            @else
 
-                                <span class="badge rounded-pill px-3 py-2"
-                                    style="background-color: #FFF5F7; color: #784457; border: 1px solid #F0DCE3;">
-                                    {{ $user->status->name }}
-                                </span>
+                            <span class="badge rounded-pill px-3 py-2"
+                                style="background-color: #FFF5F7; color: #784457; border: 1px solid #F0DCE3;">
+                                {{ $user->status->name }}
+                            </span>
 
-                                @endif
+                            @endif
 
                             @else
 

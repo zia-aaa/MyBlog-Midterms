@@ -20,6 +20,77 @@
 
     </div>
 
+    {{-- filters for serch, author, & categories --}}
+    <form action="{{ route('blogs.index') }}" method="GET" class="mb-3">
+
+        @if(request('tag'))
+        <input type="hidden" name="tag" value="{{ request('tag') }}">
+        @endif
+
+        <div class="row g-2">
+
+            {{-- search --}}
+            <div class="col-md-4">
+                <input
+                    type="text"
+                    name="q"
+                    class="form-control"
+                    placeholder="Search blog titles..."
+                    value="{{ request('q') }}">
+            </div>
+
+            {{-- author filter --}}
+            <div class="col-md-3">
+                <select name="author" class="form-select">
+                    <option value="">All Authors</option>
+
+                    @foreach($authors as $author)
+                    <option value="{{ $author->id }}"
+                        {{ request('author') == $author->id ? 'selected' : '' }}>
+                        {{ $author->name }}
+                    </option>
+                    @endforeach
+
+                </select>
+            </div>
+
+            {{-- category --}}
+            <div class="col-md-3">
+                <select name="category" class="form-select">
+
+                    <option value="">All Categories</option>
+
+                    <option value="none"
+                        {{ request('category') === 'none' ? 'selected' : '' }}>
+                        No Category
+                    </option>
+
+                    @foreach($categories as $category)
+                    <option value="{{ $category->id }}"
+                        {{ request('category') == $category->id ? 'selected' : '' }}>
+                        {{ $category->name }}
+                    </option>
+                    @endforeach
+
+                </select>
+            </div>
+
+            {{-- buttons --}}
+            <div class="col-md-2">
+                <button type="submit" class="btn btn-pink">
+                    Filter
+                </button>
+
+                <a href="{{ route('blogs.index') }}"
+                    class="btn btn-outline-secondary">
+                    Clear
+                </a>
+            </div>
+
+        </div>
+
+    </form>
+
     {{-- blog table --}}
     <div class="card border-0 shadow-sm">
 
@@ -46,23 +117,27 @@
                     <tr>
 
                         {{-- Title --}}
-                        <td>
-                            {{ $blog->title }}
-                        </td>
+                        <td>{{ $blog->title }}</td>
 
                         {{-- Description --}}
-                        <td>
-                            {{ $blog->description }}
-                        </td>
+                        <td>{{ $blog->description }}</td>
 
                         {{-- Author --}}
-                        <td>
-                            {{ $blog->user->name ?? 'Unknown' }}
-                        </td>
+                        <td>{{ $blog->user->name ?? 'Unknown' }}</td>
+
 
                         {{-- Category --}}
                         <td>
-                            {{ $blog->category->name ?? 'Uncategorized' }}
+                            @if($blog->category)
+                            <span class="badge rounded-pill"
+                                style="background-color: #F8E8ED; color: #873B57;">
+                                {{ $blog->category->name }}
+                            </span>
+                            @else
+                            <span class="text-muted small">
+                                No Category
+                            </span>
+                            @endif
                         </td>
 
                         {{-- Tags --}}
@@ -119,9 +194,11 @@
                     @empty
 
                     <tr>
-                        <td colspan="7"
-                            class="text-center text-muted py-4">
+                        <td colspan="7" class="text-center text-muted py-4">
+                            @if(request('q') || request('author') || request('category')) No blogs found matching your filters.
+                            @else
                             No stories yet. How terribly quiet.
+                            @endif
                         </td>
                     </tr>
 
@@ -132,9 +209,11 @@
             </table>
 
         </div>
-
     </div>
-
+</div>
+{{-- pagination --}}
+<div class="d-flex justify-content-center mt-4">
+    {{ $blogs->links('pagination::bootstrap-5') }}
 </div>
 
 {{-- reusable delete confirmation modal --}}
