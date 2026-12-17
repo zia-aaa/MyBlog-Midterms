@@ -8,13 +8,12 @@ use App\Models\Status;
 
 class UserPageController extends Controller
 {
-    // Display users, search, and filter
+    // display of all users with search & filter
     public function showUsers(Request $request)
     {
         $users = User::with('status')
             ->withCount('blogs');
 
-        // Search by name or email
         if ($request->filled('q')) {
             $search = $request->q;
 
@@ -24,12 +23,10 @@ class UserPageController extends Controller
             });
         }
 
-        // Filter by status
         if ($request->filled('status_id')) {
             $users->where('status_id', $request->status_id);
         }
 
-        // Display 10 users per page
         $users = $users->orderBy('name')
             ->paginate(10)
             ->withQueryString();
@@ -39,7 +36,7 @@ class UserPageController extends Controller
         return view('users.users-page', compact('users', 'statuses'));
     }
 
-    // Display Add User form
+    // for adding user
     public function create()
     {
         $statuses = Status::all();
@@ -47,7 +44,7 @@ class UserPageController extends Controller
         return view('users.user-form', compact('statuses'));
     }
 
-    // Save new user
+    // saving new user
     public function saveUser(Request $request)
     {
         $validated = $request->validate([
@@ -62,7 +59,7 @@ class UserPageController extends Controller
             ->with('success', 'User successfully added!');
     }
 
-    // Display Edit User form
+    // display the form for editing a user
     public function edit($id)
     {
         $user = User::findOrFail($id);
@@ -72,7 +69,7 @@ class UserPageController extends Controller
         return view('users.user-form', compact('user', 'statuses'));
     }
 
-    // Update existing user
+    // update yung existing user
     public function update(Request $request, $id)
     {
         $user = User::findOrFail($id);
@@ -89,7 +86,7 @@ class UserPageController extends Controller
             ->with('success', 'User successfully updated!');
     }
 
-    // Move a user to Trash
+    // user to Trash
     public function deleteUser($id)
     {
     $user = User::findOrFail($id);

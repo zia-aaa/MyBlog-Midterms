@@ -10,8 +10,8 @@ class Tag extends Model
         'name'
     ];
 
-    public function blogs()
-    {
+    public function blogs() {
         return $this->belongsToMany(Blog::class, 'blog_tag');
     }
+
 }

@@ -18,7 +18,7 @@
                 @csrf
                 @method('PUT')
 
-                {{-- Author --}}
+                {{-- author --}}
                 <div class="mb-3">
                     <label class="form-label">Author</label>
 
@@ -38,7 +38,7 @@
                     @enderror
                 </div>
 
-                {{-- Title --}}
+                {{-- title --}}
                 <div class="mb-3">
                     <label class="form-label">Title</label>
 
@@ -54,7 +54,7 @@
                     @enderror
                 </div>
 
-                {{-- Description --}}
+                {{-- description --}}
                 <div class="mb-3">
                     <label class="form-label">Description</label>
 
@@ -69,7 +69,7 @@
                     @enderror
                 </div>
 
-                {{-- Category --}}
+                {{-- category --}}
                 <div class="mb-3">
                     <label class="form-label">Category</label>
 
@@ -91,7 +91,7 @@
                     @enderror
                 </div>
 
-                {{-- Tags --}}
+                {{-- tags --}}
                 <div class="mb-3">
                     <label class="form-label">Tags</label>
 
@@ -136,7 +136,7 @@
                     @enderror
                 </div>
 
-                {{-- Body --}}
+                {{-- body --}}
                 <div class="mb-4">
                     <label class="form-label">Body</label>
 
@@ -151,7 +151,7 @@
                     @enderror
                 </div>
 
-                {{-- Buttons --}}
+                {{-- buttons --}}
                 <button type="submit" class="btn btn-pink">
                     Save Changes
                 </button>

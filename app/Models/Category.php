@@ -10,8 +10,8 @@ class Category extends Model
         'name'
     ];
 
-    public function blogs()
-    {
+    public function blogs() {
         return $this->hasMany(Blog::class);
     }
+    
 }

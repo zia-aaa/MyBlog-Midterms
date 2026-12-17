@@ -8,15 +8,13 @@ use Illuminate\Support\Facades\DB;
 
 class TrashController extends Controller
 {
-    // Display deleted users and blogs
+    // display yung mga deleted users and blogs
     public function index()
     {
-        // Get deleted users
         $users = User::onlyTrashed()
             ->latest('deleted_at')
             ->get();
 
-        // Get deleted blogs and their authors
         $blogs = Blog::onlyTrashed()
             ->with(['user', 'category'])
             ->latest('deleted_at')
@@ -25,7 +23,7 @@ class TrashController extends Controller
         return view('trash.index', compact('users', 'blogs'));
     }
 
-    // Restore a deleted user
+// pang restore ng user if want ibalik
     public function restoreUser($id)
     {
         $user = User::onlyTrashed()->findOrFail($id);
@@ -37,7 +35,7 @@ class TrashController extends Controller
             ->with('success', 'User successfully restored!');
     }
 
-    // Restore a deleted blog
+    // restore para sa blog naman
     public function restoreBlog($id)
     {
         $blog = Blog::onlyTrashed()->findOrFail($id);
@@ -49,7 +47,7 @@ class TrashController extends Controller
             ->with('success', 'Blog successfully restored!');
     }
 
-    // Permanently delete a blog
+    // forever delete blog only
     public function forceDeleteBlog($id)
     {
         $blog = Blog::onlyTrashed()->findOrFail($id);
@@ -61,25 +59,21 @@ class TrashController extends Controller
             ->with('success', 'Blog permanently deleted!');
     }
 
-    // Permanently delete a user and their blogs
+    // forever delete sa user w/ blogs
     public function forceDeleteUser($id)
     {
         $user = User::onlyTrashed()->findOrFail($id);
 
         DB::transaction(function () use ($user) {
 
-            // Get all blogs belonging to this user,
-            // including blogs already in Trash
             $blogs = Blog::withTrashed()
                 ->where('user_id', $user->id)
                 ->get();
 
-            // Permanently delete each blog
             foreach ($blogs as $blog) {
                 $blog->forceDelete();
             }
 
-            // Permanently delete the user
             $user->forceDelete();
         });
 

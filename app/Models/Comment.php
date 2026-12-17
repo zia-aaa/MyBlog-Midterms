@@ -12,15 +12,12 @@ class Comment extends Model
         'body'
     ];
 
-    // A comment belongs to one blog
-    public function blog()
-    {
+    public function blog() {
         return $this->belongsTo(Blog::class);
     }
 
-    // A comment belongs to one user
-    public function user()
-    {
+    public function user() {
         return $this->belongsTo(User::class);
     }
+    
 }

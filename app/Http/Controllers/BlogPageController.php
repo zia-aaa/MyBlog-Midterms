@@ -13,64 +13,62 @@ use HTMLPurifier_Config;
 
 class BlogPageController extends Controller
 {
-    // Clean blog content using HTML Purifier
-    private function cleanBlogBody($body)
-    {
-        $config = HTMLPurifier_Config::createDefault();
+// this will clean the blog's content using HTML Purifier
+private function cleanBlogBody($body) {
+    $config = HTMLPurifier_Config::createDefault();
 
-        // Load allowed HTML settings
-        $settings = config('purifier.settings.default', []);
+    $settings = config('purifier.settings.default', []);
 
         foreach ($settings as $key => $value) {
             $config->set($key, $value);
         }
 
-        // Set the cache folder
-        $cachePath = storage_path('app/purifier');
+    $cachePath = storage_path('app/purifier');
 
         if (!is_dir($cachePath)) {
             mkdir($cachePath, 0755, true);
         }
 
-        $config->set('Cache.SerializerPath', $cachePath);
+    $config->set('Cache.SerializerPath', $cachePath);
 
-        $purifier = new HTMLPurifier($config);
-
-        return $purifier->purify($body);
+    $purifier = new HTMLPurifier($config);
+    
+    return $purifier->purify($body);
+    
     }
 
-    // Display all blogs or filter by tag
-    public function showBlogs(Request $request)
-    {
-        $blogs = Blog::with(['user', 'category', 'tags'])
-            ->when($request->tag, function ($query, $tagId) {
-                $query->whereHas('tags', function ($tagQuery) use ($tagId) {
-                    $tagQuery->where('tags.id', $tagId);
+    // para madisplay lahat ng blogs 
+public function showBlogs(Request $request) {
+        
+    $blogs = Blog::with(['user', 'category', 'tags'])
+        ->when($request->tag, function ($query, $tagId) {
+            $query->whereHas('tags', function ($tagQuery) use ($tagId) {
+                $tagQuery->where('tags.id', $tagId);
                 });
             })
             ->latest()
             ->get();
 
-        $selectedTag = null;
+     $selectedTag = null;
 
         if ($request->tag) {
             $selectedTag = Tag::find($request->tag);
         }
 
-        return view('blogs.all-blogs', compact('blogs', 'selectedTag'));
+    return view('blogs.all-blogs', compact('blogs', 'selectedTag'));
+
     }
 
-    // Display an individual blog with its details and comments
-    public function showBlogDetails(Blog $blog)
-    {
-        $blog->load([
+    // for individual blogs w/ details & comments 
+public function showBlogDetails(Blog $blog) {
+        
+    $blog->load([
             'user',
             'category',
             'tags',
             'comments.user'
         ]);
 
-        // Clean content before displaying it
         $blog->body = $this->cleanBlogBody($blog->body);
 
         $users = User::all();
@@ -78,9 +76,8 @@ class BlogPageController extends Controller
         return view('blogs.blog-details', compact('blog', 'users'));
     }
 
-    // Save a comment on a blog
-    public function saveComment(Request $request, Blog $blog)
-    {
+    // pang save ng comment sa blog
+public function saveComment(Request $request, Blog $blog) {
         $request->validate([
             'user_id' => 'required|exists:users,id',
             'body' => 'required|string|max:1000'
@@ -95,11 +92,11 @@ class BlogPageController extends Controller
         return redirect()
             ->route('blogs.show', $blog->id)
             ->with('success', 'Comment posted successfully!');
+
     }
 
-    // Delete a comment
-    public function deleteComment(Comment $comment)
-    {
+// for deleting a comment
+public function deleteComment(Comment $comment) {
         $blogId = $comment->blog_id;
 
         $comment->delete();
@@ -107,9 +104,10 @@ class BlogPageController extends Controller
         return redirect()
             ->route('blogs.show', $blogId)
             ->with('success', 'Comment deleted successfully!');
+
     }
 
-    // Display the form for creating a blog
+//to display the form para pang new blog
     public function showBlogForm()
     {
         $users = User::all();
@@ -123,7 +121,7 @@ class BlogPageController extends Controller
         ));
     }
 
-    // Save a new blog
+    // save a new blog
     public function saveBlog(Request $request)
     {
         $request->validate([
@@ -152,7 +150,7 @@ class BlogPageController extends Controller
             ->with('success', 'Blog published successfully!');
     }
 
-    // Display the form for editing a blog
+    // for editing the blog
     public function editBlog(Blog $blog)
     {
         $users = User::all();
@@ -170,7 +168,7 @@ class BlogPageController extends Controller
         ));
     }
 
-    // Update an existing blog
+    // for updating the blog
     public function updateBlog(Request $request, Blog $blog)
     {
         $request->validate([
@@ -199,7 +197,7 @@ class BlogPageController extends Controller
             ->with('success', 'Blog updated successfully!');
     }
 
-    // Move a blog to Trash
+    // for deleting the blog
     public function deleteBlog(Blog $blog)
     {
         $blog->delete();

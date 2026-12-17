@@ -4,7 +4,7 @@
 
 <div class="container py-4">
 
-    {{-- Page Header --}}
+    {{-- page header --}}
     <div class="d-flex justify-content-between align-items-center mb-4">
 
         <div>
@@ -20,7 +20,7 @@
 
     </div>
 
-    {{-- Blog Table --}}
+    {{-- blog table --}}
     <div class="card border-0 shadow-sm">
 
         <div class="table-responsive">
@@ -137,7 +137,7 @@
 
 </div>
 
-{{-- Reusable Delete Confirmation Modal --}}
+{{-- reusable delete confirmation modal --}}
 @include('partials.delete-confirmation')
 
 @endsection

@@ -6,22 +6,24 @@
 
     <title>Gossip Girl</title>
 
-    <!-- Google Fonts -->
+    <!-- link of google font used -->
     <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
 
-    <!-- Bootstrap CSS -->
+    <!-- link of bootstrap CSS -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 
+    <!-- vite with quill editor CSS -->
     @vite('resources/js/app.js')
     
     <style>
+        /*custom style for the app */
         body {
             background-color: #fff5f7;
             color: #493640;
             font-family: 'Nunito', sans-serif;
         }
 
-        /* Navigation */
+        /* navigation */
         .navbar {
             background-color: #ffffff;
             border-bottom: 1px solid #f0dce3;
@@ -49,7 +51,7 @@
             color: #bd6685;
         }
 
-        /* Main content */
+        /* main content */
         .main-container {
             background-color: #ffffff;
             border: 1px solid #f1dfe5;
@@ -64,7 +66,7 @@
             font-family: 'Playfair Display', serif;
         }
 
-        /* Buttons */
+        /* buttons */
         .btn-pink {
             background-color: #bd6685;
             border-color: #bd6685;
@@ -78,7 +80,7 @@
             color: #ffffff;
         }
 
-        /* Forms */
+        /* forms */
         .form-control,
         .form-select {
             border: 1px solid #ead3dc;
@@ -97,7 +99,7 @@
             font-weight: 700;
         }
 
-        /* Tables */
+        /* tables */
         .table thead th {
             background-color: #f8e8ed;
             color: #784457;
@@ -171,7 +173,7 @@
         </div>
     </nav>
 
-    <!-- Main Page Content -->
+    <!-- main page content -->
     <div class="container main-container">
 
         @if(session('success'))
@@ -184,7 +186,7 @@
 
     </div>
 
-    <!-- Bootstrap JavaScript -->
+    <!-- bootstrap JavaScript -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 
 </body>

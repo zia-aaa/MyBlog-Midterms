@@ -10,7 +10,7 @@ Route::get('/', function () {
     return redirect('/users');
 });
 
-// User Management
+// User Management Routes
 Route::get('/users', [UserPageController::class, 'showUsers'])
     ->name('users.index');
 
@@ -29,7 +29,7 @@ Route::put('/users/{id}', [UserPageController::class, 'update'])
 Route::delete('/users/{id}', [UserPageController::class, 'deleteUser'])
     ->name('users.destroy');
 
-// Blog Management
+// Blog Management Routes
 Route::get('/blogs', [BlogPageController::class, 'showBlogs'])
     ->name('blogs.index');
 
@@ -57,18 +57,18 @@ Route::post('/blogs/{blog}/comments', [BlogPageController::class, 'saveComment']
 Route::delete('/comments/{comment}', [BlogPageController::class, 'deleteComment'])
     ->name('comments.destroy');
 
-// Trash
+// Trash Route
 Route::get('/trash', [TrashController::class, 'index'])
     ->name('trash.index');
 
-// Restore deleted users and blogs
+// Restore the deleted users and blogs routes
 Route::patch('/trash/users/{id}/restore', [TrashController::class, 'restoreUser'])
     ->name('trash.users.restore');
 
 Route::patch('/trash/blogs/{id}/restore', [TrashController::class, 'restoreBlog'])
     ->name('trash.blogs.restore');
 
-// Permanently delete users and blogs
+// Permanently delete users and blogs routes
 Route::delete('/trash/users/{id}', [TrashController::class, 'forceDeleteUser'])
     ->name('trash.users.force-delete');
 

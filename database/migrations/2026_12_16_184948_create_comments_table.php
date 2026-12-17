@@ -6,8 +6,7 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    public function up(): void
-    {
+    public function up(): void {
         Schema::create('comments', function (Blueprint $table) {
             $table->increments('id');
 
@@ -18,13 +17,11 @@ return new class extends Migration
 
             $table->timestamps();
 
-            // Connect comment to its blog
             $table->foreign('blog_id')
                 ->references('id')
                 ->on('blogs')
                 ->cascadeOnDelete();
 
-            // Connect comment to its user
             $table->foreign('user_id')
                 ->references('id')
                 ->on('users')
@@ -32,8 +29,8 @@ return new class extends Migration
         });
     }
 
-    public function down(): void
-    {
+    public function down(): void {
         Schema::dropIfExists('comments');
     }
+    
 };

@@ -4,28 +4,28 @@
 
 <div class="container py-4">
 
-    {{-- Back Button --}}
+    {{-- back button --}}
     <a href="{{ route('blogs.index') }}"
         class="text-decoration-none mb-4 d-inline-block"
         style="color: #873B57;">
         &larr; Back to Blogs
     </a>
 
-    {{-- Blog Details --}}
+    {{-- blog details --}}
     <div class="card border-0 shadow-sm mb-4">
         <div class="card-body p-4">
 
-            {{-- Category --}}
+            {{-- category --}}
             <p class="text-muted mb-2">
                 {{ $blog->category->name ?? 'Uncategorized' }}
             </p>
 
-            {{-- Title --}}
+            {{-- title --}}
             <h1 style="color: #784457;">
                 {{ $blog->title }}
             </h1>
 
-            {{-- Author and Date --}}
+            {{-- author & date --}}
             <p class="text-muted">
                 By {{ $blog->user->name ?? 'Unknown' }}
 
@@ -38,12 +38,12 @@
 
             <hr>
 
-            {{-- Description --}}
+            {{-- description --}}
             <p class="lead">
                 {{ $blog->description }}
             </p>
 
-            {{-- Tags --}}
+            {{-- tags --}}
             <div class="mb-4">
 
                 @forelse($blog->tags as $tag)
@@ -70,7 +70,7 @@
         </div>
     </div>
 
-    {{-- Comments Section --}}
+    {{-- comment section --}}
     <div class="card border-0 shadow-sm">
         <div class="card-body p-4">
 
@@ -89,7 +89,7 @@
 
                 @csrf
 
-                {{-- Comment As --}}
+                {{-- comment as: --}}
                 <div class="mb-3">
 
                     <label for="user_id" class="form-label fw-semibold">
@@ -122,7 +122,7 @@
 
                 </div>
 
-                {{-- Comment Text Area --}}
+                {{-- text area ng comment --}}
                 <div class="mb-3">
 
                     <label for="body" class="form-label fw-semibold">
@@ -149,7 +149,7 @@
 
                 </div>
 
-                {{-- Post Comment Button --}}
+                {{-- for post comment button --}}
                 <button type="submit"
                     class="btn text-white px-4"
                     style="background-color: #BD6685;">
@@ -160,7 +160,7 @@
 
             <hr>
 
-            {{-- Display Existing Comments --}}
+            {{-- display the existing comments --}}
             @forelse($blog->comments as $comment)
 
                 <div class="border-bottom py-3">
@@ -182,7 +182,7 @@
 
                         </div>
 
-                        {{-- Delete Comment Button --}}
+                        {{-- delete the comment button --}}
                         <button type="button"
                             class="btn btn-sm btn-outline-danger"
                             data-bs-toggle="modal"
@@ -196,7 +196,7 @@
 
                     </div>
 
-                    {{-- Comment Text --}}
+                    {{-- comment text --}}
                     <p class="mb-0">
                         {{ $comment->body }}
                     </p>
@@ -216,7 +216,7 @@
 
 </div>
 
-{{-- Reusable Delete Confirmation Modal --}}
+{{-- reusable delete confirmation modal --}}
 @include('partials.delete-confirmation')
 
 @endsection

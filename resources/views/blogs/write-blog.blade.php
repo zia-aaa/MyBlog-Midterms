@@ -10,14 +10,14 @@
         Every secret has a story. Go on, we're listening.
     </p>
 
-    {{-- Success Message --}}
+    {{-- success message --}}
     @if(session('success'))
         <div class="alert alert-success">
             {{ session('success') }}
         </div>
     @endif
 
-    {{-- Blog Form --}}
+    {{-- blog form --}}
     <div class="card border-0 shadow-sm">
         <div class="card-body p-4">
 
@@ -25,7 +25,7 @@
 
                 @csrf
 
-                {{-- Author --}}
+                {{-- author --}}
                 <div class="mb-3">
                     <label class="form-label">Author</label>
 
@@ -62,7 +62,7 @@
                     @enderror
                 </div>
 
-                {{-- Description --}}
+                {{-- description --}}
                 <div class="mb-3">
                     <label class="form-label">Description</label>
 
@@ -78,7 +78,7 @@
                     @enderror
                 </div>
 
-                {{-- Category --}}
+                {{-- category --}}
                 <div class="mb-3">
                     <label class="form-label">Category</label>
 
@@ -98,7 +98,7 @@
                     @enderror
                 </div>
 
-                {{-- Tags --}}
+                {{-- tags --}}
                 <div class="mb-3">
                     <label class="form-label">Tags</label>
 
@@ -141,7 +141,7 @@
                     @enderror
                 </div>
 
-                {{-- Rich Text Body --}}
+                {{-- rich text body --}}
                 <div class="mb-4">
                     <label class="form-label">Body</label>
 
@@ -161,7 +161,7 @@
                     @enderror
                 </div>
 
-                {{-- Submit --}}
+                {{-- submit button --}}
                 <button type="submit" class="btn btn-pink">
                     Publish the Story
                 </button>

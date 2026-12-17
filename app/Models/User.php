@@ -15,21 +15,16 @@ class User extends Model
         'status_id'
     ];
 
-    // One user can have many blogs
-    public function blogs()
-    {
+    public function blogs() {
         return $this->hasMany(Blog::class);
     }
 
-    // One user belongs to one status
-    public function status()
-    {
+    public function status() {
         return $this->belongsTo(Status::class);
     }
 
-    // One user can write many comments
-    public function comments()
-    {
+    public function comments() {
         return $this->hasMany(Comment::class);
     }
+    
 }

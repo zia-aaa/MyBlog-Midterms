@@ -12,8 +12,8 @@ class Status extends Model
         'name'
     ];
 
-    public function users()
-    {
+    public function users() {
         return $this->hasMany(User::class);
     }
+    
 }
